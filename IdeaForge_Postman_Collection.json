@@ -1,0 +1,510 @@
+{
+  "info": {
+    "_postman_id": "ideaforge-api-collection",
+    "name": "IdeaForge API",
+    "description": "Complete CRUD operations for IdeaForge API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"alice\",\n  \"password\": \"StrongPass123!\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/register/",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "auth", "register", ""]
+            }
+          }
+        },
+        {
+          "name": "Login (Get Token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"alice\",\n  \"password\": \"StrongPass123!\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/token/",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "token", ""]
+            }
+          }
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh\": \"{{REFRESH_TOKEN}}\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/token/refresh/",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "token", "refresh", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ideas",
+      "item": [
+        {
+          "name": "Create Idea",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Mobile App Feature\",\n  \"description\": \"Add offline functionality to improve user experience when internet is unavailable\",\n  \"category\": \"Feature Request\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/ideas/",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "ideas", ""]
+            }
+          }
+        },
+        {
+          "name": "List Ideas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/ideas/",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "ideas", ""]
+            }
+          }
+        },
+        {
+          "name": "Get Idea",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/ideas/1/",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "ideas", "1", ""]
+            }
+          }
+        },
+        {
+          "name": "Update Idea",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Enhanced Mobile App Feature\",\n  \"description\": \"Add advanced offline functionality with sync when online\",\n  \"category\": \"Feature Request\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/ideas/1/",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "ideas", "1", ""]
+            }
+          }
+        },
+        {
+          "name": "Delete Idea",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/ideas/1/",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "ideas", "1", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Feedback",
+      "item": [
+        {
+          "name": "Create Feedback",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idea\": 1,\n  \"comment\": \"This is a great idea! I would definitely use this feature.\",\n  \"rating\": 5\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/feedback/",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "feedback", ""]
+            }
+          }
+        },
+        {
+          "name": "List Feedback",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/feedback/",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "feedback", ""]
+            }
+          }
+        },
+        {
+          "name": "Get Feedback",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/feedback/1/",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "feedback", "1", ""]
+            }
+          }
+        },
+        {
+          "name": "Update Feedback",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idea\": 1,\n  \"comment\": \"Updated: This idea is excellent and practical!\",\n  \"rating\": 5\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/feedback/1/",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "feedback", "1", ""]
+            }
+          }
+        },
+        {
+          "name": "Delete Feedback",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/feedback/1/",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "feedback", "1", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Projects",
+      "item": [
+        {
+          "name": "Create Project",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"NextGenApp\",\n  \"description\": \"Building the next generation of mobile applications\",\n  \"is_active\": true\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/projects/",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "projects", ""]
+            }
+          }
+        },
+        {
+          "name": "List Projects",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/projects/",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "projects", ""]
+            }
+          }
+        },
+        {
+          "name": "Get Project",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/projects/1/",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "projects", "1", ""]
+            }
+          }
+        },
+        {
+          "name": "Update Project",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"NextGenApp\",\n  \"description\": \"Building the next generation of mobile applications with AI integration\",\n  \"is_active\": true\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/projects/1/",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "projects", "1", ""]
+            }
+          }
+        },
+        {
+          "name": "Delete Project",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/projects/1/",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "projects", "1", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "AI Features",
+      "item": [
+        {
+          "name": "Generate Idea Suggestions",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Real-time Notifications\",\n  \"description\": \"Add push notifications to keep users updated about important events in real-time\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/ai/suggest-idea/",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "ai", "suggest-idea", ""]
+            }
+          }
+        },
+        {
+          "name": "Analyze Feedback Sentiment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"comment\": \"This is absolutely amazing! The idea will revolutionize how we work!\",\n  \"rating\": 5\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/ai/analyze-feedback/",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "ai", "analyze-feedback", ""]
+            }
+          }
+        },
+        {
+          "name": "Get Project Insights",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"project_id\": 1\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/ai/project-insight/",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "ai", "project-insight", ""]
+            }
+          }
+        },
+        {
+          "name": "Get AI Usage Stats",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/ai/usage-stats/",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "ai", "usage-stats", ""]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "BASE_URL",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    },
+    {
+      "key": "ACCESS_TOKEN",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "REFRESH_TOKEN",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

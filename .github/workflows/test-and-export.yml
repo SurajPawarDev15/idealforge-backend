@@ -1,0 +1,45 @@
+name: API Tests & Schema Export
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        working-directory: ./backend
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Django checks
+        working-directory: ./backend
+        run: python manage.py check
+
+      - name: Run tests
+        working-directory: ./backend
+        run: python manage.py test --no-migration -v 2
+
+      - name: Export OpenAPI schema
+        working-directory: ./backend
+        run: python manage.py export_openapi --output docs/openapi.json
+
+      - name: Commit schema changes (if any)
+        if: github.event_name == 'push'
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add backend/docs/openapi.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update OpenAPI schema" && git push)

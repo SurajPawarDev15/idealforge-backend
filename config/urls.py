@@ -27,7 +27,14 @@ urlpatterns = [
     path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
     path('api/schema/swagger-ui/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui'),
     path('api/schema/redoc/', SpectacularRedocView.as_view(url_name='schema'), name='redoc'),
+
+    # convenience URLs
+    path('swagger/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-json'),
+    path('redoc/', SpectacularRedocView.as_view(url_name='schema'), name='redoc-json'),
+    path('openapi.json', SpectacularAPIView.as_view(), name='openapi-json'),
+
     path('api/ideas/', include('apps.ideas.urls')),
     path('api/feedback/', include('apps.feedback.urls')),
     path('api/projects/', include('apps.projects.urls')),
+    path('api/ai/', include('apps.ai.urls')),
 ]
